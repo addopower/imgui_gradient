@@ -18,7 +18,8 @@ void maybe_disabled(
 
         ImGui::EndDisabled();
         ImGui::EndGroup();
-        ImGui::SetItemTooltip("%s", reason_to_disable);
+        if (ImGui::IsItemHovered()) { ImGui::SetTooltip("%s", reason_to_disable); }
+        
     }
     else
     {

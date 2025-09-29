@@ -20,7 +20,10 @@ struct Mark {
     friend auto operator==(const Mark& a, const Mark& b) -> bool
     {
         return a.position == b.position
-               && a.color == b.color;
+               && a.color.x == b.color.x
+               && a.color.y == b.color.y
+               && a.color.z == b.color.z
+               && a.color.w == b.color.w;
     };
 };
 

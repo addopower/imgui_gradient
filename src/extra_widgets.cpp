@@ -39,7 +39,7 @@ static auto selector_with_tooltip(
             }
             if (should_show_tooltip)
             {
-                ImGui::SetItemTooltip("%s", tooltips[n]);
+                if (ImGui::IsItemHovered()) { ImGui::SetTooltip("%s", tooltips[n]); }
             }
         }
         ImGui::EndCombo();
@@ -59,7 +59,8 @@ auto random_mode_widget(
     );
     if (should_show_tooltip)
     {
-        ImGui::SetItemTooltip("%s", "The new marks will use a random color instead of keeping the one the gradient had at that position.");
+        if (ImGui::IsItemHovered()) { ImGui::SetTooltip("%s", "The new marks will use a random color instead of keeping the one the gradient had at that position."); }
+        
     }
     return modified;
 }

@@ -17,7 +17,7 @@ inline auto button_size() -> ImVec2
 
 inline auto gradient_position(float x_offset) -> ImVec2
 {
-    return ImGui::GetCursorScreenPos() + ImVec2(x_offset, 0.f);
+    return ImVec2(ImGui::GetCursorScreenPos().x + x_offset,ImGui::GetCursorScreenPos().y);
 }
 
 inline auto border_color() -> ImU32
